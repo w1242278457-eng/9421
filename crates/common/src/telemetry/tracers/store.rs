@@ -52,7 +52,7 @@ pub(crate) fn spawn_store_tracer(builder: SubscriberBuilder, settings: StoreTrac
                             .iter()
                             .chain([span, &event])
                             .flat_map(|event| event.keys.iter())
-                            .any(|(k, v)| matches!((k, v), (Key::QueueId, Value::UInt(_))))
+                            .any(|(k, _)| matches!(k, Key::QueueId | Key::AccountName | Key::RemoteIp))
                     {
                         // Serialize events
                         batch
