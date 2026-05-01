@@ -210,7 +210,7 @@ pub fn build_span_document(span_id: u64, trace: Trace) -> IndexDocument {
                     document.index_unsigned(TracingSearchField::QueueId, value);
                 }
                 (
-                    Key::From | Key::To | Key::Domain | Key::Hostname,
+                    Key::From | Key::To | Key::Domain | Key::Hostname | Key::AccountName,
                     TraceValue::String(TraceValueString { value }),
                 ) => {
                     keywords.insert(value);
@@ -224,6 +224,12 @@ pub fn build_span_document(span_id: u64, trace: Trace) -> IndexDocument {
                 }
                 (Key::RemoteIp, TraceValue::IpAddr(TraceValueIpAddr { value })) => {
                     keywords.insert(value.to_string());
+                }
+                (
+                    Key::Reason | Key::Details,
+                    TraceValue::String(TraceValueString { value }),
+                ) => {
+                    keywords.insert(value);
                 }
 
                 _ => {}
